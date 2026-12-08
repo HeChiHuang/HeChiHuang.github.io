@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Markdown 语法速查 · HeChiHuang</title><meta name="description" content="一篇把标题、列表、表格、代码块、引用、图片都用一遍的文章，用来检查排版有没有问题。"><meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://hechihuang.github.io/markdown-syntax/"><link rel="stylesheet" href="/_astro/_slug_.DKi9UnEB.css"></head> <body> <a class="skip-link" href="#main">跳到正文</a> <header class="site-header"> <div class="header-inner"> <a class="brand" href="/">HeChiHuang</a> <nav class="nav" aria-label="主导航"> <a href="/"> 首页 </a><a href="/about/"> 关于 </a> </nav> </div> </header> <div class="page"> <div class="layout"> <aside class="sidebar card"> <div class="avatar" aria-hidden="true">HC</div> <p class="name">HeChiHuang</p> <p class="bio">Java 后端 / React / TypeScript。这里放一些笔记和折腾记录。</p> <div class="stats"> <div> <b>2</b> <span>文章</span> </div> </div> <div class="side-links"> <a href="https://github.com/HeChiHuang" rel="noopener">GitHub</a> <a href="/about/">关于</a> </div> </aside> <main id="main">  <article class="article card"> <a class="back" href="/">回到首页</a> <header class="article-head"> <h1>Markdown 语法速查</h1> <p class="article-meta">2026年11月30日 · 约 2 分钟</p> </header> <div class="prose"> <p>这篇不是 Markdown 的完整规范，只是把写文章时最常用的几样东西都摆一遍，
+顺便检查博客的排版在这些元素上撑不撑得住。</p>
+<h2 id="标题层级">标题层级</h2>
+<p>行文里最多用到三级标题。再往下分，通常说明这段内容该拆成独立文章了。</p>
+<h3 id="三级标题长这样">三级标题长这样</h3>
+<p>三级标题的字号比正文大一档，靠字重和上边距区分，不靠颜色。</p>
+<h2 id="列表">列表</h2>
+<p>无序列表用来罗列并列的东西：</p>
+<ul>
+<li>支持嵌套
+<ul>
+<li>第二层会缩进</li>
+<li>缩进幅度刻意做得比较小，避免中文小屏上太挤</li>
+</ul>
+</li>
+<li>列表项之间有空隙，但不是段间距</li>
+</ul>
+<p>有序列表用来写步骤：</p>
+<ol>
+<li>在 <code>src/content/posts/</code> 下新建一个 <code>.md</code> 文件</li>
+<li>写 front-matter：<code>title</code>、<code>date</code>、<code>summary</code></li>
+<li><code>git push</code></li>
+<li>等一分多钟</li>
+</ol>
+<h2 id="表格">表格</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>是</td>
+<td>文章标题</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>date</td>
+<td>是</td>
+<td>发布日，决定首页顺序</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>string</td>
+<td>否</td>
+<td>首页列表里的一句话摘要</td>
+</tr>
+<tr>
+<td><code>draft</code></td>
+<td>boolean</td>
+<td>否</td>
+<td>为 <code>true</code> 时不参与构建</td>
+</tr>
+</tbody>
+</table>
+<p>窄屏上表格可以横向滚动，不会把页面撑宽。</p>
+<h2 id="代码块">代码块</h2>
+<p>行内代码像这样：<code>npm run dev</code>。</p>
+<p>多行代码块会保留缩进，超出宽度时自己横向滚动：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#F97583">public</span><span style="color:#F97583"> final</span><span style="color:#F97583"> class</span><span style="color:#B392F0"> Retry</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    private</span><span style="color:#F97583"> static</span><span style="color:#F97583"> final</span><span style="color:#F97583"> int</span><span style="color:#E1E4E8"> MAX_ATTEMPTS </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 3</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    public</span><span style="color:#F97583"> static</span><span style="color:#E1E4E8"> &#x3C;</span><span style="color:#F97583">T</span><span style="color:#E1E4E8">> T </span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(Supplier&#x3C;</span><span style="color:#F97583">T</span><span style="color:#E1E4E8">> </span><span style="color:#FFAB70">task</span><span style="color:#E1E4E8">, Duration </span><span style="color:#FFAB70">backoff</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">        RuntimeException last </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> null</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">int</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> MAX_ATTEMPTS; i</span><span style="color:#F97583">++</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">            try</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">                return</span><span style="color:#E1E4E8"> task.</span><span style="color:#B392F0">get</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">            } </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (RuntimeException </span><span style="color:#FFAB70">e</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">                last </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> e;</span></span>
+<span class="line"><span style="color:#B392F0">                sleep</span><span style="color:#E1E4E8">(backoff.</span><span style="color:#B392F0">multipliedBy</span><span style="color:#E1E4E8">(i </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1L</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">            }</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#F97583">        throw</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> IllegalStateException</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"重试 "</span><span style="color:#F97583"> +</span><span style="color:#E1E4E8"> MAX_ATTEMPTS </span><span style="color:#F97583">+</span><span style="color:#9ECBFF"> " 次仍然失败，最后一次异常："</span><span style="color:#F97583"> +</span><span style="color:#E1E4E8"> last.</span><span style="color:#B392F0">getMessage</span><span style="color:#E1E4E8">(), last);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>不带语言标记的代码块也不会报错：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>src/content/posts/hello-world.md  ->  https://hechihuang.github.io/hello-world/</span></span></code></pre>
+<h2 id="引用">引用</h2>
+<blockquote>
+<p>排版不是装饰。把行宽、行距和标点定下来，剩下的颜色就不太需要了。</p>
+</blockquote>
+<p>引用块用左侧一条竖线区分，不换背景色，避免和代码块撞在一起。</p>
+<h2 id="图片">图片</h2>
+<figure>
+  <img src="/images/markdown-demo.svg" width="1200" height="675" alt="从 Markdown 文件到线上页面的三步流程示意图" loading="lazy">
+  <figcaption>从写文件到线上可访问，中间只有一次 git push</figcaption>
+</figure>
+<p>图片宽度不超过正文，宽高写在标签里，避免加载时页面跳动。</p>
+<h2 id="其它">其它</h2>
+<p><strong>粗体</strong>、<em>斜体</em>、<a href="https://docs.astro.build">链接</a>、分割线：</p>
+<hr>
+<p>就这些。够用了。</p> </div> </article>  </main> </div> </div> <footer class="site-footer"> <div class="footer-inner"> <span>© 2026 HeChiHuang</span> <span>由 <a href="https://astro.build" rel="noopener">Astro</a> 构建，托管在 GitHub Pages</span> </div> </footer> </body></html>
