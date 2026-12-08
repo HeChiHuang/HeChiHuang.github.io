@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { readingTime } from '../utils/format';
+
+// 只取非草稿，并按日期倒序（新的在前）
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout>
+  <div class="list-head">
+    <h2>文章</h2>
+    <span>共 {posts.length} 篇</span>
+  </div>
+
+  {
+    posts.length === 0 ? (
+      <div class="card empty">
+        还没有文章。在 <code>src/content/posts/</code> 下新建一个 <code>.md</code> 文件就能开始写。
+      </div>
+    ) : (
+      <ul class="posts">
+        {posts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            href={`/${post.id}/`}
+            date={post.data.date}
+            summary={post.data.summary}
+            reading={readingTime(post.body ?? '')}
+          />
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import { SITE, NAV } from '../consts';
+
+// 当前路径统一成「去尾斜杠」再比较，避免 /about 和 /about/ 两种写法匹配不上
+const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActive(href: string): boolean {
+  const normalized = href.replace(/\/+$/, '') || '/';
+  return current === normalized;
+}
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">{SITE.title}</a>
+    <nav class="nav" aria-label="主导航">
+      {
+        NAV.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

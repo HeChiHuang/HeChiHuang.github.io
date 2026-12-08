@@ -1,0 +1,21 @@
+---
+import { formatDate } from '../utils/format';
+
+interface Props {
+  title: string;
+  href: string;
+  date: Date;
+  summary?: string;
+  reading?: number;
+}
+
+const { title, href, date, summary, reading } = Astro.props;
+---
+
+<li>
+  <a class="post-card card" href={href}>
+    <h3>{title}</h3>
+    <p class="post-meta">{formatDate(date)}{reading ? ` · 约 ${reading} 分钟` : ''}</p>
+    {summary ? <p class="post-summary">{summary}</p> : null}
+  </a>
+</li>

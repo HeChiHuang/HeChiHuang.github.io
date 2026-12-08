@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, readingTime } from '../utils/format';
+
+// 每篇文章生成一个页面，地址就是 /<文件名>/，比如 hello-world.md -> /hello-world/
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTime(post.body ?? '');
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary || undefined}>
+  <article class="article card">
+    <a class="back" href="/">回到首页</a>
+    <header class="article-head">
+      <h1>{post.data.title}</h1>
+      <p class="article-meta">{formatDate(post.data.date)} · 约 {minutes} 分钟</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

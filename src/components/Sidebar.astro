@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+
+// 文章数只统计会真正上线的（排除草稿）
+const published = await getCollection('posts', ({ data }) => !data.draft);
+const count = published.length;
+---
+
+<aside class="sidebar card">
+  <div class="avatar" aria-hidden="true">HC</div>
+  <p class="name">{SITE.title}</p>
+  <p class="bio">{SITE.bio}</p>
+
+  <div class="stats">
+    <div>
+      <b>{count}</b>
+      <span>文章</span>
+    </div>
+  </div>
+
+  <div class="side-links">
+    <a href={SITE.github} rel="noopener">GitHub</a>
+    <a href="/about/">关于</a>
+  </div>
+</aside>
