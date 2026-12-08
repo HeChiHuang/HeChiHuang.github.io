@@ -8,9 +8,11 @@ import { SITE } from '../consts';
 interface Props {
   title?: string;
   description?: string;
+  // 页面自己没有 h1 时（比如首页），由侧栏站名充当一级标题
+  sidebarNameAsHeading?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, sidebarNameAsHeading = false } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.description}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <div class="page">
       <div class="layout">
-        <Sidebar />
+        <Sidebar nameAsHeading={sidebarNameAsHeading} />
         <main id="main">
           <slot />
         </main>

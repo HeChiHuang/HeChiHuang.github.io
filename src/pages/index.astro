@@ -10,7 +10,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 );
 ---
 
-<BaseLayout>
+<BaseLayout sidebarNameAsHeading>
   <div class="list-head">
     <h2>文章</h2>
     <span>共 {posts.length} 篇</span>

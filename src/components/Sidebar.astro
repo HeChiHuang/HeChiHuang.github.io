@@ -5,11 +5,19 @@ import { SITE } from '../consts';
 // 文章数只统计会真正上线的（排除草稿）
 const published = await getCollection('posts', ({ data }) => !data.draft);
 const count = published.length;
+
+// 首页没有别的 h1，站名就是这一页的一级标题；
+// 文章页、关于页已有自己的 h1，这里必须退成 <p>，否则一页两个 h1。
+interface Props {
+  nameAsHeading?: boolean;
+}
+const { nameAsHeading = false } = Astro.props;
+const NameTag = nameAsHeading ? 'h1' : 'p';
 ---
 
 <aside class="sidebar card">
   <div class="avatar" aria-hidden="true">HC</div>
-  <p class="name">{SITE.title}</p>
+  <NameTag class="name">{SITE.title}</NameTag>
   <p class="bio">{SITE.bio}</p>
 
   <div class="stats">
